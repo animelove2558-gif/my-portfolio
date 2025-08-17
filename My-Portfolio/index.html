@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio ของ วชิรวิทย์ ชมภิรมย์</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #111827; /* Dark background */
+            color: #E5E7EB; /* Light text */
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #38BDF8; /* Accent color */
+            transition: width 0.3s ease;
+        }
+        .nav-link.active::after,
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .section {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        .section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .item-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .item-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2);
+        }
+        .contact-link {
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        .contact-link:hover {
+            background-color: #374151; /* gray-700 */
+            transform: translateY(-4px);
+        }
+        .portfolio-tab {
+            padding: 8px 24px;
+            border: 2px solid #374151;
+            border-radius: 9999px;
+            color: #9CA3AF;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .portfolio-tab:hover {
+            background-color: #374151;
+            color: #E5E7EB;
+        }
+        .portfolio-tab.active {
+            background-color: #38BDF8;
+            color: #FFFFFF;
+            border-color: #38BDF8;
+        }
+        .load-more-btn {
+            background-color: #1F2937;
+            border: 2px solid #374151;
+            transition: all 0.3s ease;
+        }
+        .load-more-btn:hover {
+            background-color: #374151;
+            border-color: #4B5563;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-gray-900/80 backdrop-blur-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white">Portfolio ของ Mr. โจ</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link active" data-section="home">หน้าแรก</a>
+                <a href="#about" class="nav-link" data-section="about">ประวัติ</a>
+                <a href="#portfolio" class="nav-link" data-section="portfolio">ผลงาน</a>
+                <a href="#contact" class="nav-link" data-section="contact">ติดต่อเรา</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-2">
+            <a href="#home" class="block py-2 text-center nav-link active" data-section="home">หน้าแรก</a>
+            <a href="#about" class="block py-2 text-center nav-link" data-section="about">ประวัติ</a>
+            <a href="#portfolio" class="block py-2 text-center nav-link" data-section="portfolio">ผลงาน</a>
+            <a href="#contact" class="block py-2 text-center nav-link" data-section="contact">ติดต่อเรา</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <!-- Home Section -->
+        <section id="home" class="section active min-h-[calc(100vh-80px)] flex items-center">
+            <div class="text-center w-full">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-4">
+                    สร้างสรรค์เรื่องราวผ่านวิดีโอ
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-8">
+                    ผมคือ วชิรวิทย์ ชมภิรมย์, Video Creator & Editor ที่มีความมุ่งมั่นในการสร้างสรรค์ผลงานวิดีโอที่น่าจดจำและเปี่ยมไปด้วยคุณภาพ
+                </p>
+                <a href="#portfolio" data-section="portfolio" class="nav-link-button bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300 transform hover:scale-105">
+                    ชมผลงานของฉัน
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-white">เกี่ยวกับฉัน</h2>
+                <p class="text-gray-400 mt-2">เรื่องราวเบื้องหลังการทำงานและความสามารถของฉัน</p>
+            </div>
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/3">
+                    <img src="profile.jpg" alt="รูปโปรไฟล์ของโจ" class="rounded-full w-64 h-64 mx-auto md:w-full md:h-auto md:max-w-sm object-cover shadow-lg shadow-sky-500/20" onerror="this.onerror=null;this.src='https://placehold.co/400x400/38BDF8/FFFFFF?text=Profile+Photo';">
+                </div>
+                <div class="md:w-2/3">
+                    <h3 class="text-3xl font-semibold text-sky-400 mb-4">สวัสดีครับ, ผม วชิรวิทย์ ชมภิรมย์</h3>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        จบการศึกษาจากมหาวิทยาลัยสวนดุสิต (สาขาคหกรรมศาสตร์) และโรงเรียนภาพยนตร์กรุงเทพ (สาขาการผลิตภาพยนตร์) มีประสบการณ์รวมกว่า 9 ปีในการตัดต่อวิดีโอสำหรับ YouTube และ TikTok มีความหลงใหลในการเล่าเรื่องผ่านภาพเคลื่อนไหว เคยร่วมงานกับแพลตฟอร์มสตรีมมิ่ง Bilibili ในฐานะ Video Creator และปัจจุบันเป็นเจ้าของช่อง YouTube: BYS&RB ครับ
+                    </p>
+
+                    <h4 class="text-2xl font-semibold text-white mt-8 mb-4">ประวัติการทำงาน</h4>
+                    <div class="space-y-6 border-l-2 border-gray-700/50 pl-6 relative">
+                        <!-- Timeline Point -->
+                        <div class="absolute w-4 h-4 bg-sky-500 rounded-full -left-2 top-1"></div>
+                        <div class="relative">
+                            <p class="font-semibold text-sky-400">พฤษภาคม 2024 - ปัจจุบัน</p>
+                            <h5 class="font-bold text-white text-lg">ลูกจ้างชั่วคราว, โรงพยาบาลพระมงกุฎเกล้า</h5>
+                        </div>
+
+                        <!-- Timeline Point -->
+                        <div class="absolute w-4 h-4 bg-sky-500 rounded-full -left-2 top-24"></div>
+                        <div class="relative">
+                            <p class="font-semibold text-sky-400">มกราคม 2016 - ปัจจุบัน</p>
+                            <h5 class="font-bold text-white text-lg">Youtube : BYS&RB (Silver Joe16/Joe The Snicker)</h5>
+                        </div>
+                        
+                        <!-- Timeline Point -->
+                        <div class="absolute w-4 h-4 bg-sky-500 rounded-full -left-2 top-48"></div>
+                        <div class="relative">
+                            <p class="font-semibold text-sky-400">กันยายน 2022 - กันยายน 2023</p>
+                            <h5 class="font-bold text-white text-lg">ลูกจ้างชั่วคราว, สำนักงานเขตดินแดง</h5>
+                        </div>
+
+                        <!-- Timeline Point -->
+                        <div class="absolute w-4 h-4 bg-sky-500 rounded-full -left-2" style="top: 12rem;"></div> <!-- Adjusted top for spacing -->
+                         <div class="relative">
+                            <p class="font-semibold text-sky-400">พฤศจิกายน 2020 - ตุลาคม 2021</p>
+                            <h5 class="font-bold text-white text-lg">Video Creator, Bilibili</h5>
+                        </div>
+                    </div>
+
+                    <h4 class="text-2xl font-semibold text-white mt-8 mb-4">ทักษะและความสามารถ</h4>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="bg-gray-700 text-sky-300 py-2 px-4 rounded-full">Premiere Pro</span>
+                        <span class="bg-gray-700 text-sky-300 py-2 px-4 rounded-full">After Effect</span>
+                        <span class="bg-gray-700 text-sky-300 py-2 px-4 rounded-full">Photoshop</span>
+                        <span class="bg-gray-700 text-sky-300 py-2 px-4 rounded-full">Capcut</span>
+                        <span class="bg-gray-700 text-sky-300 py-2 px-4 rounded-full">Adobe Audition</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="section">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-white">ผลงาน</h2>
+                <p class="text-gray-400 mt-2">ตัวอย่างผลงานที่ฉันเคยสร้างสรรค์</p>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="flex justify-center mb-8 flex-wrap gap-y-2 gap-x-2 md:gap-x-4">
+                <button class="portfolio-tab active" data-target="editing-works">ตัดต่อคลิป</button>
+                <button class="portfolio-tab hidden" data-target="filmmaking-works">ทำหนัง</button> <!-- This button is now hidden -->
+                <button class="portfolio-tab" data-target="vrchat-works">สร้าง World VRChat</button>
+            </div>
+
+            <!-- Works Container -->
+            <div id="portfolio-content">
+                <!-- Video Editing Works (Visible by default) -->
+                <div id="editing-works" class="portfolio-category">
+                    <!-- YouTube Sub-category -->
+                    <div class="mb-12">
+                        <h3 class="text-2xl font-semibold text-white mb-6 text-center border-b-2 border-gray-700 pb-2">ผลงาน (YouTube)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            <div class="item-card bg-gray-800 rounded-lg overflow-hidden cursor-pointer video-card portfolio-item" data-video-type="youtube" data-video-id="dQw4w9WgXcQ">
+                                <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg" alt="ภาพปกวิดีโอ YouTube" class="w-full h-48 object-cover">
+                                <div class="p-6"><h3 class="text-xl font-bold text-white mb-2">YouTube Project 1</h3><p class="text-gray-400">คำอธิบายสั้นๆ เกี่ยวกับวิดีโอชิ้นนี้</p></div>
+                            </div>
+                             <div class="item-card bg-gray-800 rounded-lg overflow-hidden cursor-pointer video-card portfolio-item" data-video-type="youtube" data-video-id="3JZ_D3ELwOQ">
+                                <img src="https://img.youtube.com/vi/3JZ_D3ELwOQ/hqdefault.jpg" alt="ภาพปกวิดีโอ YouTube" class="w-full h-48 object-cover">
+                                <div class="p-6"><h3 class="text-xl font-bold text-white mb-2">YouTube Project 2</h3><p class="text-gray-400">คำอธิบายสั้นๆ เกี่ยวกับวิดีโอชิ้นนี้</p></div>
+                            </div>
+                             <div class="item-card bg-gray-800 rounded-lg overflow-hidden cursor-pointer video-card portfolio-item" data-video-type="youtube" data-video-id="6-x_M4A4M6A">
+                                <img src="https://img.youtube.com/vi/6-x_M4A4M6A/hqdefault.jpg" alt="ภาพปกวิดีโอ YouTube" class="w-full h-48 object-cover">
+                                <div class="p-6"><h3 class="text-xl font-bold text-white mb-2">YouTube Project 3</h3><p class="text-gray-400">คำอธิบายสั้นๆ เกี่ยวกับวิดีโอชิ้นนี้</p></div>
+                            </div>
+                             <div class="item-card bg-gray-800 rounded-lg overflow-hidden cursor-pointer video-card portfolio-item hidden" data-video-type="youtube" data-video-id="L_jWHffIx5E">
+                                <img src="https://img.youtube.com/vi/L_jWHffIx5E/hqdefault.jpg" alt="ภาพปกวิดีโอ YouTube" class="w-full h-48 object-cover">
+                                <div class="p-6"><h3 class="text-xl font-bold text-white mb-2">YouTube Project 4</h3><p class="text-gray-400">คำอธิบายสั้นๆ เกี่ยวกับวิดีโอชิ้นนี้</p></div>
+                            </div>
+                        </div>
+                        <div class="text-center mt-8">
+                             <button class="load-more-btn text-white font-semibold py-2 px-6 rounded-full">ดูเพิ่มเติม</button>
+                        </div>
+                    </div>
+                    <!-- Google Drive Sub-category -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-white mb-6 text-center border-b-2 border-gray-700 pb-2">ผลงาน (Google Drive)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            <div class="item-card bg-gray-800 rounded-lg overflow-hidden cursor-pointer video-card portfolio-item" data-video-type="gdrive" data-video-id="1-gOUx_z2Z8-yH8gqMy-xj2SCx2p4c5s_">
+                                <img src="https://placehold.co/600x400/1F2937/E5E7EB?text=Google+Drive+Video" alt="ภาพปกวิดีโอ Google Drive" class="w-full h-48 object-cover">
+                                <div class="p-6"><h3 class="text-xl font-bold text-white mb-2">Google Drive Project</h3><p class="text-gray-400">คำอธิบายสั้นๆ เกี่ยวกับวิดีโอชิ้นนี้</p></div>
+                            </div>
+                        </div>
+                         <div class="text-center mt-8">
+                             <button class="load-more-btn text-white font-semibold py-2 px-6 rounded-full">ดูเพิ่มเติม</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filmmaking Works (Hidden by default) -->
+                <div id="filmmaking-works" class="portfolio-category hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="item-card bg-gray-800 rounded-lg overflow-hidden cursor-pointer image-card portfolio-item" data-src="https://placehold.co/1200x800/38BDF8/FFFFFF?text=Film+Still+1">
+                            <img src="https://placehold.co/600x400/38BDF8/FFFFFF?text=Film+Still+1" alt="ภาพจากหนัง" class="w-full h-48 object-cover">
+                            <div class="p-6"><h3 class="text-xl font-bold text-white mb-2">ชื่อผลงานหนัง 1</h3><p class="text-gray-400">คำอธิบายเกี่ยวกับผลงานภาพนิ่งชิ้นนี้</p></div>
+                        </div>
+                    </div>
+                     <div class="text-center mt-8">
+                        <button class="load-more-btn text-white font-semibold py-2 px-6 rounded-full">ดูเพิ่มเติม</button>
+                    </div>
+                </div>
+
+                <!-- VRChat Works (Hidden by default) -->
+                <div id="vrchat-works" class="portfolio-category hidden">
+                    <div class="max-w-3xl mx-auto mb-10 text-center bg-gray-800 p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold text-sky-400 mb-3">VRChat คืออะไร?</h3>
+                        <p class="text-gray-300 leading-relaxed">
+                            VRChat คือแพลตฟอร์มโซเชียลในโลกเสมือนจริง (Virtual Reality) ที่ให้ผู้เล่นสามารถสร้างตัวตน (Avatar) และสร้างโลก (World) ของตัวเองขึ้นมาได้อย่างอิสระ ผู้คนจากทั่วโลกสามารถเข้ามาพบปะ พูดคุย และทำกิจกรรมต่างๆ ร่วมกันได้ในโลกที่คุณสร้างขึ้น การสร้าง World ใน VRChat เป็นการผสมผสานระหว่างศิลปะ, การออกแบบ 3D, และการเขียนโปรแกรมเบื้องต้นเพื่อสร้างประสบการณ์ที่ไม่เหมือนใคร
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="item-card bg-gray-800 rounded-lg overflow-hidden cursor-pointer image-card portfolio-item" data-src="https://placehold.co/1200x800/F472B6/FFFFFF?text=VRChat+World+1">
+                            <img src="https://placehold.co/600x400/F472B6/FFFFFF?text=VRChat+World+1" alt="ภาพจาก VRChat World" class="w-full h-48 object-cover">
+                            <div class="p-6"><h3 class="text-xl font-bold text-white mb-2">ชื่อ World 1</h3><p class="text-gray-400">คำอธิบายเกี่ยวกับ World นี้</p></div>
+                        </div>
+                        <div class="item-card bg-gray-800 rounded-lg overflow-hidden cursor-pointer image-card portfolio-item" data-src="https://placehold.co/1200x800/EC4899/FFFFFF?text=VRChat+World+2">
+                            <img src="https://placehold.co/600x400/EC4899/FFFFFF?text=VRChat+World+2" alt="ภาพจาก VRChat World" class="w-full h-48 object-cover">
+                            <div class="p-6"><h3 class="text-xl font-bold text-white mb-2">ชื่อ World 2</h3><p class="text-gray-400">คำอธิบายเกี่ยวกับ World นี้</p></div>
+                        </div>
+                        <div class="item-card bg-gray-800 rounded-lg overflow-hidden cursor-pointer image-card portfolio-item" data-src="https://placehold.co/1200x800/D946EF/FFFFFF?text=VRChat+World+3">
+                            <img src="https://placehold.co/600x400/D946EF/FFFFFF?text=VRChat+World+3" alt="ภาพจาก VRChat World" class="w-full h-48 object-cover">
+                            <div class="p-6"><h3 class="text-xl font-bold text-white mb-2">ชื่อ World 3</h3><p class="text-gray-400">คำอธิบายเกี่ยวกับ World นี้</p></div>
+                        </div>
+                        <div class="item-card bg-gray-800 rounded-lg overflow-hidden cursor-pointer image-card portfolio-item hidden" data-src="https://placehold.co/1200x800/A21CAF/FFFFFF?text=VRChat+World+4">
+                            <img src="https://placehold.co/600x400/A21CAF/FFFFFF?text=VRChat+World+4" alt="ภาพจาก VRChat World" class="w-full h-48 object-cover">
+                            <div class="p-6"><h3 class="text-xl font-bold text-white mb-2">ชื่อ World 4</h3><p class="text-gray-400">คำอธิบายเกี่ยวกับ World นี้</p></div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-8">
+                        <button class="load-more-btn text-white font-semibold py-2 px-6 rounded-full">ดูเพิ่มเติม</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-white">ติดต่อเรา</h2>
+                <p class="text-gray-400 mt-2">สนใจร่วมงานกับฉัน? ติดต่อได้ตามช่องทางด้านล่างนี้</p>
+            </div>
+            <div class="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
+                <div class="bg-gray-800 p-6 rounded-lg flex flex-col items-center justify-center">
+                    <svg class="w-10 h-10 mb-3 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                    <h3 class="text-xl font-semibold text-white">เบอร์โทรศัพท์</h3><p class="text-gray-300">064-127-4835 (โจ)</p>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-lg flex flex-col items-center justify-center">
+                    <svg class="w-10 h-10 mb-3 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    <h3 class="text-xl font-semibold text-white">อีเมล</h3><p class="text-gray-300">animelove2558@gmail.com</p>
+                </div>
+                <a href="#" class="contact-link bg-gray-800 p-6 rounded-lg flex flex-col items-center justify-center">
+                     <svg class="w-10 h-10 mb-3 text-green-400" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M21.2,4.3c-0.3-0.9-0.9-1.5-1.8-1.8C18.5,2,12,2,12,2S5.5,2,4.6,2.5C3.7,2.8,3.1,3.4,2.8,4.3C2,5.2,2,12,2,12s0,6.8,0.8,7.7c0.3,0.9,0.9,1.5,1.8,1.8C5.5,22,12,22,12,22s6.5,0,7.4-0.5c0.9-0.3,1.5-0.9,1.8-1.8c0.8-0.9,0.8-7.7,0.8-7.7S22,5.2,21.2,4.3z M9.9,15.1l-2.3,0V9.8h2.3V15.1z M11.8,15.1h-2V9.8h2V15.1z M16.4,15.1h-2.3V9.8h2.3V15.1z"/></svg>
+                    <h3 class="text-xl font-semibold text-white">LINE Official</h3><p class="text-gray-300">เพิ่มเพื่อนหรือใส่ลิงก์ที่นี่</p>
+                </a>
+                <a href="#" class="contact-link bg-gray-800 p-6 rounded-lg flex flex-col items-center justify-center">
+                    <svg class="w-10 h-10 mb-3 text-blue-500" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"></path></svg>
+                    <h3 class="text-xl font-semibold text-white">Facebook</h3><p class="text-gray-300">ใส่ลิงก์โปรไฟล์ Facebook ที่นี่</p>
+                </a>
+                <a href="#" class="contact-link bg-gray-800 p-6 rounded-lg flex flex-col items-center justify-center md:col-span-2">
+                    <svg class="w-10 h-10 mb-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                    <h3 class="text-xl font-semibold text-white">เว็บไซต์</h3><p class="text-gray-300">ใส่ลิงก์เว็บไซต์อื่น ๆ (ถ้ามี)</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 mt-12">
+        <div class="container mx-auto px-6 py-6 text-center text-gray-400">
+            <p>&copy; <span id="current-year"></span> Wachirawit Chomphirom. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="fixed inset-0 bg-black bg-opacity-80 flex justify-center items-center z-50 hidden p-4">
+        <div class="relative w-full max-w-4xl">
+            <button id="close-video-modal" class="absolute -top-10 right-0 text-white text-4xl">&times;</button>
+            <div class="aspect-w-16 aspect-h-9">
+                <iframe id="video-iframe" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="image-modal" class="fixed inset-0 bg-black bg-opacity-80 flex justify-center items-center z-50 hidden p-4">
+        <div class="relative w-full max-w-5xl h-full">
+            <button id="close-image-modal" class="absolute -top-2 -right-2 md:top-0 md:-right-10 text-white text-5xl font-bold">&times;</button>
+            <div class="flex items-center justify-center h-full">
+                <img id="modal-img" src="" alt="ขยายภาพผลงาน" class="max-h-full max-w-full object-contain rounded-lg">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link, .nav-link-button');
+            const sections = document.querySelectorAll('.section');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            function setActiveSection(sectionId) {
+                sections.forEach(section => section.classList.toggle('active', section.id === sectionId));
+                document.querySelectorAll('.nav-link').forEach(link => link.classList.toggle('active', link.dataset.section === sectionId));
+                mobileMenu.classList.add('hidden');
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const sectionId = this.dataset.section;
+                    setActiveSection(sectionId);
+                    document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+            
+            mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+            const videoCards = document.querySelectorAll('.video-card');
+            const videoModal = document.getElementById('video-modal');
+            const closeVideoModalButton = document.getElementById('close-video-modal');
+            const videoIframe = document.getElementById('video-iframe');
+
+            videoCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const videoType = this.dataset.videoType;
+                    const videoId = this.dataset.videoId;
+                    let videoUrl = '';
+                    if (videoType === 'youtube') videoUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+                    else if (videoType === 'gdrive') videoUrl = `https://drive.google.com/file/d/${videoId}/preview`;
+                    if (videoUrl) {
+                        videoIframe.src = videoUrl;
+                        videoModal.classList.remove('hidden');
+                    }
+                });
+            });
+
+            function closeVideoModal() {
+                videoModal.classList.add('hidden');
+                videoIframe.src = '';
+            }
+            closeVideoModalButton.addEventListener('click', closeVideoModal);
+            videoModal.addEventListener('click', e => { if (e.target === videoModal) closeVideoModal(); });
+
+            const imageCards = document.querySelectorAll('.image-card');
+            const imageModal = document.getElementById('image-modal');
+            const closeImageModalButton = document.getElementById('close-image-modal');
+            const modalImg = document.getElementById('modal-img');
+
+            imageCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    modalImg.src = this.dataset.src;
+                    imageModal.classList.remove('hidden');
+                });
+            });
+
+            function closeImageModal() {
+                imageModal.classList.add('hidden');
+                modalImg.src = '';
+            }
+            closeImageModalButton.addEventListener('click', closeImageModal);
+            imageModal.addEventListener('click', e => { if (e.target === imageModal) closeImageModal(); });
+
+            const portfolioTabs = document.querySelectorAll('.portfolio-tab');
+            const portfolioCategories = document.querySelectorAll('.portfolio-category');
+            portfolioTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    portfolioTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    const targetId = this.dataset.target;
+                    portfolioCategories.forEach(category => {
+                        category.classList.toggle('hidden', category.id !== targetId)
+                        // Reset load more on tab change
+                        setupLoadMoreForCategory(category);
+                    });
+                });
+            });
+
+            const yearSpan = document.getElementById('current-year');
+            if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+
+            // --- Load More Button Logic ---
+            const itemsPerLoad = 3;
+
+            function setupLoadMoreForCategory(category) {
+                const itemContainer = category.querySelector('.grid');
+                if (!itemContainer) return;
+
+                const allItems = Array.from(itemContainer.querySelectorAll('.portfolio-item'));
+                const loadMoreButton = category.querySelector('.load-more-btn');
+
+                // Hide all items beyond the initial limit
+                allItems.forEach((item, index) => {
+                    if (index >= itemsPerLoad) {
+                        item.classList.add('hidden');
+                    } else {
+                        item.classList.remove('hidden');
+                    }
+                });
+                
+                // Show or hide the button based on item count
+                if (loadMoreButton) {
+                    if (allItems.length <= itemsPerLoad) {
+                        loadMoreButton.style.display = 'none';
+                    } else {
+                        loadMoreButton.style.display = 'inline-block';
+                    }
+                }
+            }
+            
+            portfolioCategories.forEach(setupLoadMoreForCategory);
+            
+            document.querySelectorAll('.load-more-btn').forEach(button => {
+                 button.addEventListener('click', function() {
+                    const itemContainer = this.parentElement.previousElementSibling;
+                    const hiddenItems = Array.from(itemContainer.querySelectorAll('.portfolio-item.hidden'));
+                    
+                    for (let i = 0; i < itemsPerLoad && i < hiddenItems.length; i++) {
+                        hiddenItems[i].classList.remove('hidden');
+                    }
+
+                    if (itemContainer.querySelectorAll('.portfolio-item.hidden').length === 0) {
+                        this.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
